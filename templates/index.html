@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AI Plagiarism Detector</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <nav class="navbar navbar-dark bg-dark mb-4">
+      <div class="container-fluid">
+        <span class="navbar-brand mb-0 h1">AI Plagiarism Detector</span>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-10 mx-auto">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title mb-3">Compare two texts</h5>
+              <p class="text-muted small mb-4">
+                Paste the suspected text and the original/reference text. The tool uses a TF‑IDF based
+                similarity model (cosine similarity) to estimate plagiarism risk.
+              </p>
+              <form method="post" novalidate>
+                <div class="mb-3">
+                  <label for="text_a" class="form-label fw-semibold">Suspected / Student Text</label>
+                  <textarea
+                    id="text_a"
+                    name="text_a"
+                    class="form-control"
+                    rows="7"
+                    placeholder="Paste the student's text here..."
+                    required
+                  >{{ text_a }}</textarea>
+                </div>
+
+                <div class="mb-3">
+                  <label for="text_b" class="form-label fw-semibold">Reference / Source Text</label>
+                  <textarea
+                    id="text_b"
+                    name="text_b"
+                    class="form-control"
+                    rows="7"
+                    placeholder="Paste the reference text here (article, assignment, website, etc.)..."
+                    required
+                  >{{ text_b }}</textarea>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center">
+                  <button type="submit" class="btn btn-primary px-4">Analyze Similarity</button>
+                  <span class="text-muted small">Your texts are processed in memory only and not stored.</span>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          {% if result %}
+          <div class="card shadow-sm mt-4">
+            <div class="card-body">
+              <h5 class="card-title mb-3">Result</h5>
+              <div class="d-flex flex-wrap align-items-baseline gap-3">
+                <div>
+                  <span class="result-score">{{ result.percent }}%</span>
+                  <span class="text-muted">similarity</span>
+                </div>
+                <span class="badge
+                  {% if result.percent >= 70 %}
+                    bg-danger
+                  {% elif result.percent >= 40 %}
+                    bg-warning text-dark
+                  {% else %}
+                    bg-success
+                  {% endif %}
+                ">
+                  {{ result.verdict }}
+                </span>
+              </div>
+              <p class="text-muted small mt-3 mb-0">
+                This is an automatic metric based on cosine similarity between TF‑IDF representations of both texts.
+                Use it as a decision aid, not as a final judgment.
+              </p>
+            </div>
+          </div>
+          {% endif %}
+
+          <div class="mt-4 text-center text-muted small">
+            Built with Flask &amp; scikit‑learn · Simple AI‑based plagiarism detector demo
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+  </html>
+
